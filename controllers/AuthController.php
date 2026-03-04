@@ -1,5 +1,5 @@
 <?php
-require_once __DIR__ . '/../models/User.php';
+require_once __DIR__ . '/../config/models/User.php';
 session_start();
 class AuthController {
  private $userModel;
@@ -27,4 +27,3 @@ class AuthController {
  exit();
  }
 }
-?

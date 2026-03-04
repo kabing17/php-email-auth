@@ -1,6 +1,6 @@
 <?php
-require_once __DIR__ . '/../config/db.php';
-require __DIR__ . '/../vendor/autoload.php';
+require_once __DIR__ . '/../db.php';
+require __DIR__ . '/../../vendor/autoload.php';
 use PHPMailer\PHPMailer\PHPMailer;
 use PHPMailer\PHPMailer\Exception;
 class User {
@@ -31,13 +31,17 @@ class User {
  $mail->isSMTP();
  $mail->Host = 'smtp.gmail.com';
  $mail->SMTPAuth = true;
- $mail->Username = 'mariannepantinople45@gmail@gmail.com';
+ $mail->Username = 'mariannepantinople45@gmail.com';
  $mail->Password = 'exlf vtqs pytr kfcz';
  $mail->SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS;
  $mail->Port = 587;
- $mail->setFrom('yourgmail@gmail.com', 'Email Auth System');
+ $mail->setFrom('mariannepantinople45@gmail.com', 'Email Auth System');
  $mail->addAddress($email);
- $verificationLink = "http://localhost/php-emailauth/index.php?action=verify&code=$verificationCode";
+ $scheme = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') ? 'https' : 'http';
+ $host = $_SERVER['HTTP_HOST'] ?? 'localhost';
+ $basePath = rtrim(str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'] ?? '')), '/');
+ $basePath = $basePath === '/' ? '' : $basePath;
+ $verificationLink = "{$scheme}://{$host}{$basePath}/index.php?action=verify&code={$verificationCode}";
  $mail->isHTML(true);
  $mail->Subject = 'Verify Your Email';
  $mail->Body = "
@@ -86,4 +90,5 @@ class User {
  }
 }
 ?>
+
 
